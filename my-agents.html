@@ -94,6 +94,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   .tab { padding: 8px 12px; font-size: 0.85rem; }
 }
 </style>
+<link rel="canonical" href="https://aimk-global.pages.dev/my-agents.html">
+<meta property="og:url" content="https://aimk-global.pages.dev/my-agents.html">
 </head>
 <body>
 <div class="container">
@@ -147,7 +149,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     <div class="opt" data-value="assistant" data-multi="true">🧠 虚拟助理</div>
 
     <div class="cta" onclick="finishMiniSetup()">开始使用 →</div>
-    <div class="small">没买？<a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="color: #ee0979;">$5 立即购买</a></div>
+    <div class="small">没买？<a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="color: #ee0979;">$12 立即购买</a></div>
   </div>
 </div>
 
@@ -300,7 +302,7 @@ const SYSTEMS = {
 
 // ============ Tier → systems mapping ============
 const TIER_SYSTEMS = {
-  starter: ['resume', 'assistant'],         // $5
+  starter: ['resume', 'assistant'],         // $12
   pro: ['resume', 'content', 'chatbot', 'lister', 'assistant'],  // $15
   agency: ['resume', 'content', 'chatbot', 'lister', 'assistant'], // $25 - all
 };
@@ -332,7 +334,7 @@ function showLockedMessage(sysKey, reason) {
         <li>✅ 终身免费更新</li>
       </ul>
       <div style="margin-top: 12px;">
-        <a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="display: inline-block; background: white; color: #ee0979; padding: 12px 32px; border-radius: 24px; font-weight: 800; text-decoration: none; font-size: 1rem;">⭐ 立即购买 — $5 起</a>
+        <a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="display: inline-block; background: white; color: #ee0979; padding: 12px 32px; border-radius: 24px; font-weight: 800; text-decoration: none; font-size: 1rem;">⭐ 立即购买 — $12 起</a>
       </div>
       <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.8;">一次性付费 · 无订阅</p>
     `;
@@ -485,7 +487,7 @@ function finishMiniSetup() {
     } else {
       const buyHint = document.createElement('div');
       buyHint.style.cssText = 'background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%); padding: 16px 20px; text-align: center; border-radius: 8px; margin: 16px 20px; color: #6d4c00; font-size: 0.9rem;';
-      buyHint.innerHTML = '💡 <strong>填邮箱即可解锁</strong> — 付款后 1 分钟内自动开通：<a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="color: #d6249f; font-weight: 700;">$5-$25 购买</a>';
+      buyHint.innerHTML = '💡 <strong>填邮箱即可解锁</strong> — 付款后 1 分钟内自动开通：<a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="color: #d6249f; font-weight: 700;">$12-$199 购买</a>';
       const container = document.getElementById('chatPanels');
       if (container && container.firstChild) container.firstChild.querySelector('.messages').prepend(buyHint);
     }
