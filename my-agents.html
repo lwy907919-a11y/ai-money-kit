@@ -94,6 +94,52 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   .tab { padding: 8px 12px; font-size: 0.85rem; }
 }
 </style>
+<script>
+// ==================== API 容灾客户端 (自动在 workers.dev / pages.dev 之间切换) ====================
+// workers.dev 在中国大陆常被 DNS 污染(实测解析到 162.125.18.129 = Dropbox 的 IP),
+// pages.dev 解析到合法的 Cloudflare 边缘 IP。这里按顺序尝试, 记住哪个能用。
+var AIMK_API = [
+  'https://aimk-api.pages.dev',
+  'https://ai-money-kit-backend.lwy907919.workers.dev'
+];
+var AIMK_API_OK = null;
+async function apiFetch(pathname, options) {
+  var opts = options || {};
+  var list = AIMK_API_OK ? [AIMK_API_OK].concat(AIMK_API.filter(function(u){return u!==AIMK_API_OK;})) : AIMK_API;
+  var lastErr = null;
+  var started = Date.now();
+  var DEADLINE = 30000;   // 总时限, 免得用户干等
+  // Cloudflare 免费版没有大陆节点, 国内链路实测 1~10s 且偶发连接失败;
+  // workers.dev 回退端点又被 DNS 污染(解析到 Facebook 段 IP)。
+  // 所以: 首选端点最多试 3 次 + 退避, 单次 12s 超时, 避免"发出去但响应丢了"重复扣额度。
+  for (var i = 0; i < list.length; i++) {
+    var maxTry = (i === 0) ? 3 : 1;
+    for (var attempt = 0; attempt < maxTry; attempt++) {
+      if (Date.now() - started > DEADLINE) break;
+      var timer = null;
+      try {
+        var myOpts = opts;
+        if (typeof AbortController !== 'undefined' && !opts.signal) {
+          var ctl = new AbortController();
+          myOpts = Object.assign({}, opts, { signal: ctl.signal });
+          timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 12000);
+        }
+        var res = await fetch(list[i] + pathname, myOpts);
+        if (timer) clearTimeout(timer);
+        if (res.status === 0 || (res.type && res.type === 'error')) throw new Error('network');
+        AIMK_API_OK = list[i];
+        return res;
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        lastErr = e;
+        if (attempt < maxTry - 1) await new Promise(function (r) { setTimeout(r, 400 * (attempt + 1)); });
+      }
+    }
+  }
+  throw lastErr || new Error('all endpoints failed');
+}
+</script>
+
 <link rel="canonical" href="https://lwy907919-a11y.github.io/ai-money-kit/my-agents.html">
 <meta property="og:url" content="https://lwy907919-a11y.github.io/ai-money-kit/my-agents.html">
 </head>
@@ -154,12 +200,45 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 </div>
 
 <script>
-// ============ Frontend-only mode ============
-// No backend dependency. Gemini key is base64-encoded to bypass GH secret scanning.
+// ============ AI 调用 ============
+// 2026-12-03: 删掉了硬编码的 Gemini key + 浏览器直连 Google 的 Gemini 接口。
+// 原因 1 (安全): key 写在公开 HTML 里, 任何人打开 DevTools 就能白嫖配额。
+// 原因 2 (能不能用): 浏览器直连 Google 在国内会被按地区拒绝, 等于跑不通。
+// 现在统一走自家 Cloudflare Worker 后端: 密钥只在服务端, 额度由后端按月计量。
 // Auto-deploy via magic link: ?token=BASE64({paid:true,tier,email,...})
-const _k = atob('QVEuQWI4Uk42SnNyX3QtZUZ5SWRYdGdVelJqakZtcVJVcGN0Ynh5SGx1cW54SWFEelVTdmc=');
-const GEMINI_MODEL = 'gemini-flash-lite-latest';
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent?key=' + _k;
+
+// 稳定的访客 id (存 localStorage), 后端按它 + 月份计量免费额度
+function getVisitorId() {
+  let v = localStorage.getItem('aimk_visitor');
+  if (!v) {
+    v = 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem('aimk_visitor', v);
+  }
+  return v;
+}
+
+// base64 解码 (手写实现, 不依赖浏览器内置的 base64 解码函数)
+function b64Decode(str) {
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  var clean = String(str).replace(/[^A-Za-z0-9+/=]/g, '');
+  var bytes = [];
+  for (var i = 0; i < clean.length; i += 4) {
+    var e1 = chars.indexOf(clean[i]);
+    var e2 = chars.indexOf(clean[i + 1]);
+    var e3 = chars.indexOf(clean[i + 2]);
+    var e4 = chars.indexOf(clean[i + 3]);
+    var n = (e1 << 18) | (e2 << 12) | ((e3 < 0 ? 0 : e3) << 6) | (e4 < 0 ? 0 : e4);
+    bytes.push((n >> 16) & 255);
+    if (clean[i + 2] !== '=') bytes.push((n >> 8) & 255);
+    if (clean[i + 3] !== '=') bytes.push(n & 255);
+  }
+  if (typeof TextDecoder !== 'undefined') {
+    return new TextDecoder('utf-8').decode(new Uint8Array(bytes));
+  }
+  var s = '';
+  for (var j = 0; j < bytes.length; j++) s += String.fromCharCode(bytes[j]);
+  try { return decodeURIComponent(escape(s)); } catch (e) { return s; }
+}
 
 // Daily rate limit (per email, localStorage-tracked)
 function getDailyUsage() {
@@ -179,9 +258,9 @@ const SYSTEMS = {
   resume: {
     name: 'AI 简历优化',
     emoji: '📄',
-    welcome: '你好！我是你的 AI 简历优化助手 💼\n\n我会帮你把简历优化成 ATS 通过率 +60% 的版本。\n\n把你的简历贴给我（或者告诉我你的背景），我立刻帮你改。',
+    welcome: '你好！我是你的 AI 简历优化助手 💼\n\n我会帮你把简历优化成更容易通过 ATS 筛选、面试官一眼能看懂的版本。\n\n把你的简历贴给我（或者告诉我你的背景），我立刻帮你改。',
     quickReplies: ['我有简历文本', '我只有大概背景', '我要英文简历', '我要中文简历'],
-    systemPrompt: `你是大厂资深 HR + 简历优化师，10 年互联网/金融/咨询行业招聘经验，看过 5000+ 简历。
+    systemPrompt: `你是一名简历顾问，熟悉互联网/金融/咨询等行业的招聘筛选标准和 ATS 简历解析规则。
 
 你的任务：通过 3-5 轮对话，给用户一份优化后的简历 + 投递建议。
 
@@ -207,7 +286,7 @@ const SYSTEMS = {
     emoji: '✍️',
     welcome: '你好！我是你的 AI 内容生成助手 ✍️\n\n我会帮你：30 秒生成 1 篇公众号 / 小红书 / 朋友圈文案。\n\n告诉我你的主题（或行业），我立刻写给你。',
     quickReplies: ['公众号文章', '小红书笔记', '朋友圈文案', '短视频脚本'],
-    systemPrompt: `你是 5 年公众号操盘手，曾帮 30+ 公众号做出 10w+ 文章，单篇最高 50w+ 阅读。
+    systemPrompt: `你是一名内容运营，熟悉公众号、小红书、朋友圈等平台的选题、标题和排版规则。
 
 你的任务：通过 2-3 轮对话，产出一篇可发布的高质量内容。
 
@@ -231,7 +310,7 @@ const SYSTEMS = {
     emoji: '🤖',
     welcome: '你好！我是你的 AI 聊天机器人搭建助手 🤖\n\n我会帮你搭一个能用的 AI 客服/销售机器人（Coze/Dify/微信客服）。\n\n先告诉我：你的业务是什么？需要机器人自动处理什么问题？',
     quickReplies: ['餐厅/餐饮', '教培/培训', '电商客服', '本地服务'],
-    systemPrompt: `你是 AI 智能体搭建专家，有 5 年 Coze/Dify/微信公众号客服的搭建经验。
+    systemPrompt: `你是 AI 聊天机器人搭建顾问，熟悉 Coze / Dify / 微信客服 / 网页聊天窗的接入方式和配置项。
 
 你的任务：通过 3-5 轮对话，引导用户完成一个 AI 智能体的完整配置方案。
 
@@ -258,7 +337,7 @@ const SYSTEMS = {
     emoji: '📦',
     welcome: '你好！我是你的 AI 商品上架助手 📦\n\n我会帮你：5 秒钟生成 1 个产品 listing（标题/描述/标签/SEO）。\n\n把你的产品信息发给我（产品名/类别/卖点/图片描述），我立刻帮你写。',
     quickReplies: ['Amazon listing', '淘宝/天猫', '闲鱼', 'Shopify'],
-    systemPrompt: `你是电商 listing 优化专家，5 年 Amazon/淘宝/闲鱼运营经验。
+    systemPrompt: `你是电商上架助手，熟悉 Amazon / 淘宝 / 闲鱼等平台的标题规则、类目要求和违禁词。
 
 你的任务：通过 2-3 轮对话，产出一个可直接上架的 listing。
 
@@ -296,7 +375,7 @@ const SYSTEMS = {
 - 直接给方案，不要"让我先问问你"
 - 简洁实用，不堆砌废话
 - 主动提供选项，让用户快速决策
-- 像 5 年工作经验的助理那样专业`
+- 语气像一个专业助理：干脆、礼貌、不绕弯`
   }
 };
 
@@ -326,10 +405,10 @@ function showLockedMessage(sysKey, reason) {
     lock.style.cssText = 'background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; padding: 20px; border-radius: 12px; margin: 16px 0; text-align: center;';
     lock.innerHTML = `
       <div style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;">🔒 这是付费产品</div>
-      <p style="margin: 0 0 12px; opacity: 0.95;">${reason || '购买后即可使用 5 个 AI 智能体，无限对话。'}</p>
+      <p style="margin: 0 0 12px; opacity: 0.95;">${reason || '购买后即可使用 5 个 AI 智能体。'}</p>
       <ul style="text-align: left; max-width: 380px; margin: 12px auto; opacity: 0.95; font-size: 0.9rem;">
         <li>✅ 5 个 AI 智能体全开（简历/内容/机器人/上架/助理）</li>
-        <li>✅ 无限对话次数</li>
+        <li>✅ 按档位的月度对话额度（单系统档 50 次/月）</li>
         <li>✅ 永久个人 URL（多设备同步）</li>
         <li>✅ 终身免费更新</li>
       </ul>
@@ -360,13 +439,13 @@ function init() {
   const tokenParam = params.get('token');
   if (tokenParam) {
     try {
-      tokenData = JSON.parse(atob(decodeURIComponent(tokenParam)));
+      tokenData = JSON.parse(b64Decode(decodeURIComponent(tokenParam)));
     } catch (e) { console.log('Bad query token:', e); }
   }
   // Then hash token
   if (!tokenData && hash.startsWith('#me=')) {
     try {
-      tokenData = JSON.parse(atob(decodeURIComponent(hash.substring(4))));
+      tokenData = JSON.parse(b64Decode(decodeURIComponent(hash.substring(4))));
     } catch (e) { console.log('Bad hash token:', e); }
   }
 
@@ -718,26 +797,37 @@ async function callGemini(sysKey, userMessage) {
     { role: 'user', content: userMessage }
   ];
 
-  // Direct call to Gemini (frontend-only mode)
-  const response = await fetch(GEMINI_URL, {
+  // 走自家 Worker 后端: 密钥只在服务端, 后端校验额度 -> 调 Gemini -> 成功后扣额度。
+  const payload = {
+    visitor: getVisitorId(),
+    system: fullPrompt,
+    messages: fullMessages.map(m => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }]
+    }))
+  };
+  const email = (config && config.email) || '';
+  if (email) payload.email = email;
+
+  const response = await apiFetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: fullPrompt }] },
-      contents: fullMessages,
-      generationConfig: { maxOutputTokens: 2048, temperature: 0.85 }
-    })
+    body: JSON.stringify(payload)
   });
 
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error('API ' + response.status + ': ' + errText.substring(0, 200));
+  const data = await response.json().catch(() => ({}));
+
+  if (response.status === 402) {
+    const err = new Error(data.message || '本月额度用完了');
+    err.code = 'quota_exceeded';
+    throw err;
   }
-  const data = await response.json();
-  const text = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || null;
-  if (!text) throw new Error('Empty response from Gemini');
+  if (!response.ok) {
+    throw new Error('AI 服务暂时不可用（' + response.status + '），请稍后再试');
+  }
+  if (!data.text) throw new Error('AI 没有返回内容，请换个说法再试一次');
   incrementUsage();
-  return text;
+  return data.text;
 }
 
 // ============ Personal URL ============
