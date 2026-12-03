@@ -119,8 +119,8 @@ async function apiFetch(pathname, options) {
       <h1>🤖 AI 向导</h1>
       <div class="system-pill" id="systemPill">加载中...</div>
 <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 12px 20px; text-align: center; border-radius: 0 0 16px 16px; margin: 0 0 16px;">
-  <strong>🎉 已升级！</strong> 买完可获得 <strong>5 个 AI 智能体</strong>（个人 URL + 永久使用）<br>
-  <a href="https://lwy907919-a11y.github.io/ai-money-kit/my-agents.html" style="color: white; text-decoration: underline; font-weight: 700;">👉 打开我的 5 个 AI 智能体 →</a>
+  <strong>🎉 已升级！</strong> 买完可获得 <strong>5 个系统的可运行页面</strong>（本地打开即用 + 在线版本）<br>
+  <a href="https://lwy907919-a11y.github.io/ai-money-kit/my-agents.html" style="color: white; text-decoration: underline; font-weight: 700;">👉 在线版本：打开 5 个系统 →</a>
 </div>
 
     </div>
@@ -427,10 +427,10 @@ function showPaywall() {
   const sys = SYSTEMS[currentSystem];
   paywall.innerHTML = `
     <h2>🔓 解锁完整 AI 向导</h2>
-    <p>你已经用完免费体验。完整 AI 向导按你买的档位给月度对话额度 + 完整方案输出 + 永久保存。</p>
+    <p>你已经用完免费体验。完整 AI 向导按你买的档位给月度对话额度 + 完整方案输出（可保存 / 可复制）。</p>
     <div class="price">¥37.5 <small>/ 单系统档</small></div>
     <ul class="paywall-features">
-      <li>50 次/月 对话额度（单系统档）</li>
+      <li>在线版本按档位给对话额度（单系统档 50 次/月）</li>
       <li>完整方案输出（可保存/可复制）</li>
       <li>${sys.name} 专项 AI 向导</li>
       <li>资料包终身更新</li>
@@ -438,7 +438,8 @@ function showPaywall() {
     </ul>
     <p style="margin-top: 20px;">或者</p>
     <div class="price" style="font-size: 1.5rem;">¥187.5 <small>/ 完整 5 系统包</small></div>
-    <p style="font-size: 0.85rem; opacity: 0.85;">5 个系统全开 + 300 次/月 对话额度 + 定价与收款指南 + 演示视频与截图</p>
+    <p style="font-size: 0.85rem; opacity: 0.85;">5 个系统全开 + 定价与收款指南 + 演示视频与截图</p>
+    <p style="font-size: 0.8rem; opacity: 0.75;">在线版本按档位提供对话额度；资料包里的 HTML 下载后本地打开，走浏览器内生成器，不消耗在线额度。</p>
     <div style="margin-top: 20px;">
       <a href="https://afdian.com/item/36f825a27eb611f1a1a252540025c377" class="cta" target="_blank">¥37.5 解锁 ${sys.name} →</a>
     </div>
@@ -446,7 +447,7 @@ function showPaywall() {
       白标转售版 ¥499：<a href="https://afdian.com/item/147e19367eb611f186835254001e7c00" style="color: white; text-decoration: underline;" target="_blank">立即解锁 →</a>
     </p>
     <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.85;">完整 5 系统包 ¥187.5：<a href="https://afdian.com/item/bcd21ca07eb511f18ad852540025c377" style="color: white; text-decoration: underline;" target="_blank">立即解锁 →</a></p>
-    <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">付款后刷新页面输入"已付款"自动解锁（演示模式）</p>
+    <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">付款后刷新页面输入"已付款"解锁（演示模式，正式环境由在线后端校验）</p>
   `;
   container.appendChild(paywall);
   container.scrollTop = container.scrollHeight;
@@ -515,7 +516,7 @@ async function sendMessage() {
     addMessage('user', text);
     input.value = '';
     setTimeout(() => {
-      addMessage('ai', '✅ 已解锁！现在可以无限对话了。\n\n你想做什么？');
+      addMessage('ai', '✅ 已解锁！现在可以继续对话了。\n\n你想做什么？');
     }, 500);
     return;
   }
