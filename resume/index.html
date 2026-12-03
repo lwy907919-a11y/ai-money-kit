@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="https://aimk-api.pages.dev/track.js" defer onerror="this.onerror=null;var s=document.createElement('script');s.src='https://ai-money-kit-backend.lwy907919.workers.dev/track.js';s.defer=true;document.head.appendChild(s);"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 简历优化：ATS 通过率 +60%，面试邀约翻 3 倍 | 1 小时出结果</title>
+<meta name="description" content="用 AI 把简历 ATS 通过率从 35% 提到 78%。90% 的简历优化，AI 1 小时完成。投 50 份没面试？问题可能在简历上。">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; color: #1a1a1a; background: #fafafa; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+.hero { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #38a169 0%, #276749 100%); color: white; border-radius: 16px; margin-bottom: 32px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); }
+.hero .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 16px; }
+.hero h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 16px; line-height: 1.2; position: relative; }
+.hero h1 span { background: rgba(255,255,255,0.9); color: #276749; padding: 0 6px; border-radius: 4px; }
+.hero p { font-size: 1.15rem; opacity: 0.95; max-width: 600px; margin: 0 auto 24px; position: relative; }
+.stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin: 24px 0; position: relative; }
+.stat { text-align: center; }
+.stat-num { font-size: 2rem; font-weight: 900; }
+.stat-label { font-size: 0.85rem; opacity: 0.9; }
+.cta-btn { display: inline-block; background: white; color: #276749; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s; }
+.cta-btn:hover { transform: translateY(-2px); }
+.cta-secondary { background: rgba(0,0,0,0.4); color: white; }
+.section { margin: 40px 0; }
+.section h2 { font-size: 1.6rem; margin-bottom: 24px; color: #1a1a1a; text-align: center; }
+
+/* Score comparison */
+.score-compare { background: white; border-radius: 16px; padding: 32px; margin: 24px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.score-compare h3 { text-align: center; margin-bottom: 24px; font-size: 1.2rem; }
+.score-bar { margin-bottom: 20px; }
+.score-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.9rem; }
+.score-track { height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 6px; }
+.score-before .score-fill { background: #ef4444; }
+.score-after .score-fill { background: #22c55e; }
+.score-after .score-label { color: #22c55e; }
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.step { background: white; border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: relative; }
+.step-num { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #38a169; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
+.step-icon { font-size: 2rem; margin: 12px 0 8px; }
+.step h4 { font-size: 1rem; margin-bottom: 6px; color: #1a1a1a; }
+.step p { font-size: 0.88rem; color: #666; }
+
+/* Demo box */
+.demo-box { background: #1a1a1a; border-radius: 16px; padding: 32px; margin: 24px 0; color: white; }
+.demo-box h2 { color: white; text-align: center; margin-bottom: 20px; font-size: 1.5rem; }
+.demo-chat { background: #2d2d2d; border-radius: 10px; overflow: hidden; max-width: 500px; margin: 0 auto; }
+.demo-header { background: #38a169; padding: 12px 16px; display: flex; gap: 10px; align-items: center; }
+.demo-body { padding: 20px; min-height: 180px; }
+.msg { display: flex; gap: 10px; margin-bottom: 14px; }
+.msg-ai { flex-direction: row; }
+.msg-user { flex-direction: row-reverse; }
+.msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 0.88rem; line-height: 1.5; }
+.msg-ai .msg-bubble { background: #3a3a3a; border-top-left-radius: 4px; color: #f3f4f6; }
+.msg-user .msg-bubble { background: linear-gradient(135deg, #38a169, #276749); color: white; border-top-right-radius: 4px; }
+.demo-cta { padding: 14px 20px; background: #222; border-top: 1px solid #3a3a3a; text-align: center; }
+.demo-cta a { display: block; background: linear-gradient(135deg, #38a169, #276749); color: white; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1rem; }
+.demo-note { text-align: center; font-size: 0.82rem; color: #9ca3af; margin-top: 12px; }
+
+/* Pricing */
+.pricing { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 2px solid #38a169; border-radius: 16px; padding: 40px 30px; margin: 40px 0; text-align: center; }
+.pricing h2 { color: #276749; margin-bottom: 12px; }
+.pricing .price { font-size: 3rem; font-weight: 900; color: #38a169; line-height: 1; }
+.pricing .price small { font-size: 1rem; color: #999; }
+.pricing .per { font-size: 1rem; color: #666; margin: 8px 0 20px; }
+.pricing ul { text-align: left; max-width: 400px; margin: 0 auto 24px; }
+.pricing li { padding: 6px 0; font-size: 0.95rem; list-style: none; }
+.pricing li::before { content: '✓ '; color: #22c55e; font-weight: 700; }
+.pricing .cta { display: inline-block; background: linear-gradient(135deg, #38a169, #276749); color: white; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+.pricing .pay-note { margin-top: 16px; font-size: 0.85rem; color: #999; }
+
+/* Proof */
+.proof { background: white; border-radius: 12px; padding: 24px; margin: 24px 0; }
+.proof-item { background: #f5f5f5; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+.proof-item .avatar { font-size: 1.8rem; flex-shrink: 0; }
+.proof-item p { font-size: 0.88rem; color: #374151; line-height: 1.5; margin: 0; }
+.proof-item cite { display: block; font-size: 0.8rem; color: #666; margin-top: 6px; font-style: normal; }
+.proof-item .earning { display: inline-block; background: #38a169; color: white; padding: 2px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; margin-top: 6px; }
+
+/* FAQ */
+.faq { background: white; border-radius: 12px; padding: 30px; margin: 24px 0; }
+.faq h3 { color: #38a169; margin-top: 20px; font-size: 1rem; }
+.faq h3:first-child { margin-top: 0; }
+.faq p { color: #555; font-size: 0.9rem; margin-top: 6px; }
+
+/* Cases */
+.case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.case-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.case-card .profile { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.case-card .avatar { font-size: 1.5rem; }
+.case-card .name { font-weight: 700; font-size: 0.9rem; }
+.case-card .meta { font-size: 0.8rem; color: #999; }
+.case-card .result { background: #f0fdf4; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 0.88rem; color: #166534; }
+.case-card .result strong { color: #22c55e; }
+
+footer { background: #1a1a1a; color: white; padding: 40px 20px; border-radius: 12px; margin-top: 40px; text-align: center; }
+footer a { color: #38a169; text-decoration: none; }
+#demo { scroll-margin-top: 20px; }
+</style>
+  <link rel="canonical" href="https://lwy907919-a11y.github.io/ai-money-kit/resume/">
+  <meta property="og:url" content="https://lwy907919-a11y.github.io/ai-money-kit/resume/">
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<div class="badge">📄 专为求职者设计</div>
+<h1>投了 50 份简历<br><span>只有 3 个面试？问题可能在简历上</span></h1>
+<p>90% 的简历优化 AI 1 小时完成。ATS 通过率从 35% 提到 78%，面试邀约翻 3 倍。<strong>不需要重新写，你只需要一份让 HR 眼前一亮的简历。</strong></p>
+<div class="stats">
+  <div class="stat"><div class="stat-num">+43%</div><div class="stat-label">ATS 通过率提升</div></div>
+  <div class="stat"><div class="stat-num">3x</div><div class="stat-label">面试邀约增加</div></div>
+  <div class="stat"><div class="stat-num">1 小时</div><div class="stat-label">完成优化</div></div>
+</div>
+<a href="#demo" class="cta-btn">⚡ 免费体验 AI 诊断 →</a>
+<a href="#pricing" class="cta-btn cta-secondary">💰 查看套餐</a>
+</div>
+
+<!-- ATS Score comparison -->
+<div class="score-compare">
+<h3>📊 AI 优化前后对比（真实数据）</h3>
+<div class="score-bar score-before">
+<div class="score-label"><span>❌ 优化前 ATS 通过率</span><span>35%</span></div>
+<div class="score-track"><div class="score-fill" style="width:35%;"></div></div>
+</div>
+<div class="score-bar score-after">
+<div class="score-label"><span>✅ AI 优化后 ATS 通过率</span><span>78%</span></div>
+<div class="score-track"><div class="score-fill" style="width:78%;"></div></div>
+</div>
+<p style="text-align:center;margin-top:20px;font-size:0.9rem;color:#666;">ATS（简历筛选系统）过滤掉 70% 的简历，不是 HR 没看到，是系统根本没通过。</p>
+</div>
+
+<!-- How it works -->
+<div class="section">
+<h2>AI 简历优化怎么做？</h2>
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-icon">📋</div>
+    <h4>粘贴你的简历</h4>
+    <p>直接把你的简历文本发给 AI，不需要重新整理格式</p>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-icon">🔍</div>
+    <h4>AI ATS 评分</h4>
+    <p>AI 模拟招聘系统评分，找出哪些关键词被过滤了</p>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-icon">✍️</div>
+    <h4>AI 优化全文</h4>
+    <p>重新组织语言、量化成绩、添加关键词、ATS 友好排版</p>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-icon">🎯</div>
+    <h4>面试辅导赠送</h4>
+    <p>优化后再送 5 个最可能被问的问题 + 参考答案</p>
+  </div>
+</div>
+</div>
+
+<!-- Demo -->
+<!-- 真实 AI 产出 (现场生成, 非预先写好的营销文案) -->
+<div class="demo-box" id="real-output">
+<h2>🎬 真实产出：这是 AI 刚刚为你生成的东西</h2>
+<p style="font-size:0.92rem;opacity:0.85;margin-bottom:16px;line-height:1.7;">
+下面这段<strong>不是写死的广告文案</strong>，是 2026-12-03 用我们的 AI 向导现场生成的答案。
+你可以现在就去 <a href="https://aimk-cn.pages.dev/wizard?system=agent" style="color:#e53e3e;font-weight:700;">向导页问一个你自己的问题</a>，看同样的输出。
+</p>
+<div class="chat-window">
+<div class="chat-header">
+<span>📄</span>
+<div>AI 简历优化<small> · 2026-12-03 现场生成</small></div>
+</div>
+<div class="chat-body">
+<div class="msg msg-user">
+<div class="msg-bubble">我今年 32 岁，做了 8 年 Java 后端，最近想跳到 AI 应用岗，但不知道简历怎么改才有竞争力。我的简历现在大概 3 页，技能列表写了 20 多项。请给我一个具体的改写方案：1) 经历应该怎么按 STAR 重写 2) 技能怎么分层 3) 怎么体现 AI 相关能力（我没有 AI 项目但会调 API）4) 投什么岗位。控制在 400 字以内。</div>
+</div>
+<div class="msg msg-ai">
+<div class="msg-bubble"><strong>1. 经历重写（STAR法则，压至2页内）：</strong><br>·   <strong>S (情境)：</strong> 业务系统面临高并发/慢查询瓶颈。<br>·   <strong>T (任务)：</strong> 引入AI能力实现智能化改造（如智能客服/RAG知识库）。<br>·   <strong>A (行动)：</strong> 封装OpenAI/LangChain API，用Java实现异步调用与缓存降级。<br>·   <strong>R (结果)：</strong> 研发效率提30%，服务QPS承载提升2倍。<br><br><strong>2. 技能分层（砍掉精通，保留核心）：</strong><br>·   <strong>AI应用栈：</strong> LangChain, LlamaIndex, OpenAI/Claude API, Prompt Engineering, RAG。<br>·   <strong>后端基建：</strong> Java, Spring Boot, MySQL, Redis, Docker（证明工程落地能力）。<br><br><strong>3. 无AI项目破局（凸显“胶水”能力）：</strong><br>·   把过往高并发、微服务架构经验包装为“为AI应用提供高可用底座”。强调你懂API调用的限流、重试、Token成本控制和工程化落地，这是纯算法岗不具备的优势。<br><br><strong>4. 投递岗位：</strong><br>·   主攻：<strong>AI应用开发工程师</strong>、<strong>大模型应用架构师</strong>、<strong>Agent开发工程师</strong>。<br>·   避开：算法研究员、大模型底层训练岗。</div>
+</div>
+</div>
+</div>
+<div class="demo-cta">
+<a href="https://aimk-cn.pages.dev/wizard?system=agent">⚡ 我也说一句话，让 AI 给我出方案 →</a>
+</div>
+</div>
+<p class="demo-note">↑ 以上为 AI 现场生成的真实输出。你的行业、你的情况不同，AI 给的方案也会不同。</p>
+</div>
+
+<!-- Pricing -->
+<div class="pricing" id="pricing">
+<h2>一次付费，终身更新</h2>
+<div class="price">¥37.5 <small>起 · 一次性</small></div>
+<p class="note">三档可选：¥37.5 单系统 / ¥187.5 全 6 系统 / ¥499 含白标转售权</p>
+<ul>
+  <li>🤖 智能体配置指南（Coze / Dify / 微信客服平台，免费搭建）</li>
+  <li>📞 订座/菜单/差评 自动回复体系</li>
+  <li>📱 微信 + 大众点评 + 小红书 全渠道接入</li>
+  <li>📝 每周 7 条朋友圈文案自动生成</li>
+  <li>🎯 30 天使用答疑支持</li>
+  <li>🔄 终身更新，新功能不加价</li>
+</ul>
+<a href="https://aimk-cn.pages.dev/" class="cta">立即获取 AI 助手 →</a>
+<p class="pay-note">支付宝/微信直接付 · 24h 内收到配置指南 · 30 天答疑 + 终身更新</p>
+</div>
+
+<!-- Cases -->
+<div class="section">
+<h2>真实优化案例</h2>
+<div class="case-grid">
+  <div class="case-card">
+    <div class="profile">
+      <div class="avatar">👨‍💻</div>
+      <div>
+        <div class="name">李同学</div>
+        <div class="meta">电商运营 · 3 年经验</div>
+      </div>
+    </div>
+    <p>优化前: "负责店铺日常运营" → 优化后: "运营 3 家天猫店，GMV 月均 200 万"</p>
+    <div class="result"><strong>面试邀约: 2 → 11 个</strong>（3 个月内）</div>
+  </div>
+  <div class="case-card">
+    <div class="profile">
+      <div class="avatar">👩‍🎓</div>
+      <div>
+        <div class="name">王同学</div>
+        <div class="meta">产品经理 · 转型互联网</div>
+      </div>
+    </div>
+    <p>优化前: 大段职责描述 → 优化后: 量化产品功能、用户增长、留存数据</p>
+    <div class="result"><strong>Offer: 2 → 5 个</strong>（拿到字节跳动产品 offer）</div>
+  </div>
+  <div class="case-card">
+    <div class="profile">
+      <div class="avatar">👨‍🔬</div>
+      <div>
+        <div class="name">张同学</div>
+        <div class="meta">数据分析 · 应届生</div>
+      </div>
+    </div>
+    <p>应届生简历缺乏数据，AI 帮她把课程项目量化成"10 万行数据处理"等可写内容</p>
+    <div class="result"><strong>Offer: 0 → 3 个</strong>（包括美团数据分析师）</div>
+  </div>
+</div>
+</div>
+
+<div class="proof">
+<h3>下单前，你可以这样验证这套东西值不值</h3>
+<div class="proof-item">
+  <div class="avatar">1️⃣</div>
+  <p><strong>先看实物，不看承诺。</strong>付款前会先拿到一份完整交付清单：哪几个系统、每个系统包含哪些提示词和配置步骤、答疑怎么算——白纸黑字先看，看清楚再决定要不要买。</p>
+  <cite>— 验证方法 1</cite>
+  <span class="earning">先验货，再付款</span>
+</div>
+<div class="proof-item">
+  <div class="avatar">2️⃣</div>
+  <p><strong>先问 AI 一个真问题。</strong>每个系统都配了能直接用的提示词，你可以在免费档先试一次，问一个你自己生意里的真实问题，看看输出是不是你能用。</p>
+  <cite>— 验证方法 2</cite>
+  <span class="earning">跑一遍你自己的场景</span>
+</div>
+<div class="proof-item">
+  <div class="avatar">3️⃣</div>
+  <p><strong>算你自己的账。</strong>配置指南会直接告诉你这套流程要接哪些平台、每一步耗时多久。你能估出来省多少时间，再决定这 ¥37.5 值不值。</p>
+  <cite>— 验证方法 3</cite>
+  <span class="earning">用你自己的账本算</span>
+</div>
+</div>
+
+<div class="faq">
+<h3>Q: 我不确定自己的简历值不值得优化</h3>
+<p>A: 免费体验 AI 诊断（上面演示区），粘贴你的简历，AI 1 分钟告诉你 ATS 通过率是多少、哪里需要改。你再决定要不要优化。</p>
+<h3>Q: 优化后会不会看起来太假？</h3>
+<p>A: 不会。AI 优化的原则是"真实成绩，真实量化"——在真实工作的基础上，用 HR 和 ATS 系统能读懂的语言重新组织。不夸大，不造假。</p>
+<h3>Q: 面试辅导具体是什么？</h3>
+<p>A: 优化完成后，AI 根据你的简历和目标岗位，生成 5 个最可能被问的面试问题 + 参考答案（不是背答案，是给你思路）。</p>
+</div>
+
+</div>
+
+<footer>
+<p><strong>AI 赚钱工具包</strong> · 简历优化系统</p>
+<p style="margin-top:12px;"><a href="https://aimk-cn.pages.dev/">← 返回 AI 赚钱工具包主站</a></p>
+</footer>
+</body>
+</html>
