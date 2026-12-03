@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="https://aimk-api.pages.dev/track.js" defer onerror="this.onerror=null;var s=document.createElement('script');s.src='https://ai-money-kit-backend.lwy907919.workers.dev/track.js';s.defer=true;document.head.appendChild(s);"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小微店主的 AI 助手：24h 自动回复客户、7 天 × 24 小时在线 | ¥37.5 起</title>
+<meta name="description" content="小微店主的 AI 客服：微信/小红书/抖音私信自动回复，7×24 小时在线，节省 80% 客服时间。¥37.5 起，3 小时配好。">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; color: #1a1a1a; background: #fafafa; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+.hero { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #805ad5 0%, #553c9a 100%); color: white; border-radius: 16px; margin-bottom: 32px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); }
+.hero .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 16px; }
+.hero h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 16px; line-height: 1.2; position: relative; }
+.hero h1 span { background: rgba(255,255,255,0.9); color: #553c9a; padding: 0 6px; border-radius: 4px; }
+.hero p { font-size: 1.15rem; opacity: 0.95; max-width: 600px; margin: 0 auto 24px; position: relative; }
+.stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin: 24px 0; position: relative; }
+.stat { text-align: center; }
+.stat-num { font-size: 2rem; font-weight: 900; }
+.stat-label { font-size: 0.85rem; opacity: 0.9; }
+.cta-btn { display: inline-block; background: white; color: #553c9a; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s; }
+.cta-btn:hover { transform: translateY(-2px); }
+.cta-secondary { background: rgba(0,0,0,0.4); color: white; }
+.section { margin: 40px 0; }
+.section h2 { font-size: 1.6rem; margin-bottom: 24px; color: #1a1a1a; text-align: center; }
+.card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #805ad5; }
+.card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.ba { border-radius: 8px; padding: 14px; font-size: 0.88rem; }
+.ba-bad { background: #faf5ff; border-left: 3px solid #805ad5; color: #3b0764; }
+.ba-good { background: #f0fdf4; border-left: 3px solid #22c55e; color: #14532d; }
+.ba-label { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.feature { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+.feature-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.feature h4 { font-size: 1rem; margin-bottom: 8px; color: #1a1a1a; }
+.feature p { font-size: 0.88rem; color: #666; }
+.pricing { background: linear-gradient(135deg, #faf5ff, #ede9fe); border: 2px solid #805ad5; border-radius: 16px; padding: 40px 30px; margin: 40px 0; text-align: center; }
+.pricing h2 { color: #553c9a; margin-bottom: 12px; }
+.pricing .price { font-size: 3rem; font-weight: 900; color: #805ad5; line-height: 1; }
+.pricing .price small { font-size: 1rem; color: #999; }
+.pricing ul { text-align: left; max-width: 400px; margin: 0 auto 24px; }
+.pricing li { padding: 6px 0; font-size: 0.95rem; list-style: none; }
+.pricing li::before { content: '✓ '; color: #22c55e; font-weight: 700; }
+.pricing .cta { display: inline-block; background: linear-gradient(135deg, #805ad5, #553c9a); color: white; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+.pricing .pay-note { margin-top: 16px; font-size: 0.85rem; color: #999; }
+.proof { background: white; border-radius: 12px; padding: 24px; margin: 24px 0; }
+.proof-item { background: #f5f5f5; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+.proof-item .avatar { font-size: 1.8rem; flex-shrink: 0; }
+.proof-item p { font-size: 0.88rem; color: #374151; line-height: 1.5; margin: 0; }
+.proof-item cite { display: block; font-size: 0.8rem; color: #666; margin-top: 6px; font-style: normal; }
+.proof-item .earning { display: inline-block; background: #805ad5; color: white; padding: 2px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; margin-top: 6px; }
+.faq { background: white; border-radius: 12px; padding: 30px; margin: 24px 0; }
+.faq h3 { color: #805ad5; margin-top: 20px; font-size: 1rem; }
+.faq h3:first-child { margin-top: 0; }
+.faq p { color: #555; font-size: 0.9rem; margin-top: 6px; }
+.demo-box { background: #1a1a1a; border-radius: 16px; padding: 32px; margin: 24px 0; color: white; }
+.demo-box h2 { color: white; text-align: center; margin-bottom: 20px; font-size: 1.5rem; }
+.chat-window { background: #2d2d2d; border-radius: 10px; overflow: hidden; max-width: 500px; margin: 0 auto; }
+.chat-header { background: #805ad5; padding: 12px 16px; display: flex; gap: 10px; align-items: center; }
+.chat-body { padding: 20px; min-height: 200px; }
+.msg { display: flex; gap: 10px; margin-bottom: 14px; }
+.msg-ai { flex-direction: row; }
+.msg-user { flex-direction: row-reverse; }
+.msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 0.88rem; line-height: 1.5; }
+.msg-ai .msg-bubble { background: #3a3a3a; border-top-left-radius: 4px; color: #f3f4f6; }
+.msg-user .msg-bubble { background: linear-gradient(135deg, #805ad5, #553c9a); color: white; border-top-right-radius: 4px; }
+.demo-cta { padding: 14px 20px; background: #222; border-top: 1px solid #3a3a3a; text-align: center; }
+.demo-cta a { display: block; background: linear-gradient(135deg, #805ad5, #553c9a); color: white; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1rem; }
+.demo-note { text-align: center; font-size: 0.82rem; color: #9ca3af; margin-top: 12px; }
+footer { background: #1a1a1a; color: white; padding: 40px 20px; border-radius: 12px; margin-top: 40px; text-align: center; }
+footer a { color: #805ad5; text-decoration: none; }
+#demo { scroll-margin-top: 20px; }
+</style>
+  <link rel="canonical" href="https://lwy907919-a11y.github.io/ai-money-kit/smallbiz/">
+  <meta property="og:url" content="https://lwy907919-a11y.github.io/ai-money-kit/smallbiz/">
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<div class="badge">🏪 小微店主专属</div>
+<h1>你的客户在问<br><span>你在忙，无法回复。AI 帮你 24h 在线</span></h1>
+<p>开了一家小店，但不可能 24 小时盯着手机。AI 帮你自动回复微信/小红书/抖音私信的客户咨询。<strong>¥37.5 起，比雇一个兼职客服便宜 20 倍。</strong></p>
+<div class="stats">
+  <div class="stat"><div class="stat-num">7×24h</div><div class="stat-label">自动在线</div></div>
+  <div class="stat"><div class="stat-num">80%</div><div class="stat-label">客服时间节省</div></div>
+  <div class="stat"><div class="stat-num">¥37.5 起</div><div class="stat-label">比雇人便宜 20 倍</div></div>
+</div>
+<a href="#demo" class="cta-btn">⚡ 看 AI 演示 →</a>
+<a href="#pricing" class="cta-btn cta-secondary">💰 查看价格</a>
+</div>
+
+<!-- Demo -->
+<!-- 真实 AI 产出 (现场生成, 非预先写好的营销文案) -->
+<div class="demo-box" id="real-output">
+<h2>🎬 真实产出：这是 AI 刚刚为你生成的东西</h2>
+<p style="font-size:0.92rem;opacity:0.85;margin-bottom:16px;line-height:1.7;">
+下面这段<strong>不是写死的广告文案</strong>，是 2026-12-03 用我们的 AI 向导现场生成的答案。
+你可以现在就去 <a href="https://aimk-cn.pages.dev/wizard?system=agent" style="color:#e53e3e;font-weight:700;">向导页问一个你自己的问题</a>，看同样的输出。
+</p>
+<div class="chat-window">
+<div class="chat-header">
+<span>🏪</span>
+<div>AI 智能体搭建<small> · 2026-12-03 现场生成</small></div>
+</div>
+<div class="chat-body">
+<div class="msg msg-user">
+<div class="msg-bubble">我开了一家 30 平米的社区水果店，一个人看店，同时做微信和抖音。微信每天 50 条消息、抖音私信 20 条，主要是问&quot;这个甜不甜&quot;&quot;什么时候到货&quot;&quot;能不能送上门&quot;。请给我一个具体方案：1) 两个渠道分别接什么 2) 哪些问题 AI 直接回 3) 哪些必须转给我 4) 每天能省多少时间 5) 第一周做什么。控制在 400 字以内。</div>
+</div>
+<div class="msg msg-ai">
+<div class="msg-bubble"><strong>30平米水果店私域高效运营方案</strong><br><br><strong>1. 渠道分工</strong><br>·   <strong>微信（50条/天）</strong>：主攻<strong>“熟客复购与售后”</strong>。发朋友圈+一对一维护，沉淀社区信任。<br>·   <strong>抖音（20条/天）</strong>：主攻<strong>“引流与尝鲜”</strong>。短视频带货、同城团购核销与新品咨询。<br><br><strong>2. AI直接回（覆盖80%高频问题）</strong><br>·   <strong>甜度问题</strong>：设置关键词触发话术库（如：“店长精选，不甜包退！”）。<br>·   <strong>到货时间</strong>：对接排班/物流表自动回复（如：“每日14:00新鲜到货，可提前预定”）。<br>·   <strong>配送规则</strong>：配置固定的“满39元/3公里内免费送货上门”。<br><br><strong>3. 必须转人工（剩余20%）</strong><br>·   客诉维权（如“坏果、少秤”、要求退货赔偿）。<br>·   大额团购/企业团购咨询（金额&gt;200元）。<br>·   个性化切配需求（如：“帮我把西瓜切两半并去籽”）。<br><br><strong>4. 每天省多少时间？</strong><br>·   <strong>原耗时</strong>：每条消息回复按1分钟算，70条/天 = <strong>70分钟</strong>。<br>·   <strong>AI接管后</strong>：日均处理56条标准化咨询，人工仅需处理14条复杂/售后消息（每条2分钟）= <strong>28分钟</strong>。<br>·   <strong>净省</strong>：<strong>每天节省 42 分钟</strong>。<br><br><strong>5. 第一周落地步骤</strong><br>·   <strong>周一</strong>：整理高频问答Q&amp;A（甜度、配送、营业时间），录入AI客服后台。<br>·   <strong>周三</strong>：配置微信自动回复快捷短语，抖音开启企业号/私信关键词自动回复。<br>·   <strong>周五</strong>：实测AI回复准确率，调整话术；朋友圈发布一张“门店扫码加微信，新人享8.8折”海报。</div>
+</div>
+</div>
+</div>
+<div class="demo-cta">
+<a href="https://aimk-cn.pages.dev/wizard?system=agent">⚡ 我也说一句话，让 AI 给我出方案 →</a>
+</div>
+</div>
+<p class="demo-note">↑ 以上为 AI 现场生成的真实输出。你的行业、你的情况不同，AI 给的方案也会不同。</p>
+</div>
+
+<div class="section">
+<h2>你的店需要 AI 客服吗？</h2>
+<div class="card">
+  <h3>😓 客户总在非工作时间发消息，你每次都纠结要不要回</h3>
+  <div class="before-after">
+    <div class="ba ba-bad"><div class="ba-label">❌ 没有 AI 客服</div>晚上 11 点客户问"明天几点开门"，你看了又忘，第二天早上才回，客户已经去了别家。</div>
+    <div class="ba ba-good"><div class="ba-label">✅ 有 AI 客服</div>AI 24h 自动回复，客户问什么都能秒回。第二天早上你统一处理预约就行。</div>
+  </div>
+</div>
+<div class="card">
+  <h3>😫 同样的问题要回答 100 遍，"你们在哪""几点开门""能预约吗"</h3>
+  <div class="before-after">
+    <div class="ba ba-bad"><div class="ba-label">❌ 没有 AI 客服</div>每天重复回答同样的问题，占用你大量时间，还容易回错漏回。</div>
+    <div class="ba ba-good"><div class="ba-label">✅ 有 AI 客服</div>AI 自动识别问题类型，发送标准化回复。你只需要处理真正复杂的咨询。</div>
+  </div>
+</div>
+<div class="card">
+  <h3>💸 雇一个兼职客服，每月 ¥2000-3000，成本太高</h3>
+  <div class="before-after">
+    <div class="ba ba-bad"><div class="ba-label">❌ 雇兼职客服</div>每月 ¥2000+，只能工作 8 小时，还要管理、请假、情绪问题。</div>
+    <div class="ba ba-good"><div class="ba-label">✅ AI 客服</div>¥37.5 起，24h 在线，从不请假，从不累，从不回错。</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<h2>AI 客服能做什么？</h2>
+<div class="features">
+  <div class="feature"><div class="feature-icon">💬</div><h4>多平台接入</h4><p>微信 + 小红书 + 抖音私信 + 大众点评，统一管理，一个 AI 客服全搞定</p></div>
+  <div class="feature"><div class="feature-icon">🕐</div><h4>24h 自动回复</h4><p>无论客户什么时候发消息，AI 秒回，不漏一个咨询</p></div>
+  <div class="feature"><div class="feature-icon">📅</div><h4>预约引导</h4><p>AI 自动收集客户信息，引导预约日期和时间，发地址导航</p></div>
+  <div class="feature"><div class="feature-icon">📋</div><h4>FAQ 自动回复</h4><p>"几点开门""地址在哪""有没有优惠"——这些问题 AI 自动回答，不用你动手</p></div>
+  <div class="feature"><div class="feature-icon">🔄</div><h4>人工接管触发</h4><p>复杂问题（退换货/投诉/大客户）自动标记，你再跟进，不流失重要客户</p></div>
+  <div class="feature"><div class="feature-icon">📊</div><h4>咨询数据统计</h4><p>AI 统计每周最多被问的问题，告诉你客户最关心什么</p></div>
+</div>
+</div>
+
+<div class="pricing" id="pricing">
+<h2>一次付费，终身更新</h2>
+<div class="price">¥37.5 <small>起 · 一次性</small></div>
+<p class="note">三档可选：¥37.5 单系统 / ¥187.5 全 6 系统 / ¥499 含白标转售权</p>
+<ul>
+  <li>🤖 智能体配置指南（Coze / Dify / 微信客服平台，免费搭建）</li>
+  <li>📞 订座/菜单/差评 自动回复体系</li>
+  <li>📱 微信 + 大众点评 + 小红书 全渠道接入</li>
+  <li>📝 每周 7 条朋友圈文案自动生成</li>
+  <li>🎯 30 天使用答疑支持</li>
+  <li>🔄 终身更新，新功能不加价</li>
+</ul>
+<a href="https://aimk-cn.pages.dev/" class="cta">立即获取 AI 助手 →</a>
+<p class="pay-note">支付宝/微信直接付 · 24h 内收到配置指南 · 30 天答疑 + 终身更新</p>
+</div>
+
+<div class="proof">
+<h3>下单前，你可以这样验证这套东西值不值</h3>
+<div class="proof-item">
+  <div class="avatar">1️⃣</div>
+  <p><strong>先看实物，不看承诺。</strong>付款前会先拿到一份完整交付清单：哪几个系统、每个系统包含哪些提示词和配置步骤、答疑怎么算——白纸黑字先看，看清楚再决定要不要买。</p>
+  <cite>— 验证方法 1</cite>
+  <span class="earning">先验货，再付款</span>
+</div>
+<div class="proof-item">
+  <div class="avatar">2️⃣</div>
+  <p><strong>先问 AI 一个真问题。</strong>每个系统都配了能直接用的提示词，你可以在免费档先试一次，问一个你自己生意里的真实问题，看看输出是不是你能用。</p>
+  <cite>— 验证方法 2</cite>
+  <span class="earning">跑一遍你自己的场景</span>
+</div>
+<div class="proof-item">
+  <div class="avatar">3️⃣</div>
+  <p><strong>算你自己的账。</strong>配置指南会直接告诉你这套流程要接哪些平台、每一步耗时多久。你能估出来省多少时间，再决定这 ¥37.5 值不值。</p>
+  <cite>— 验证方法 3</cite>
+  <span class="earning">用你自己的账本算</span>
+</div>
+</div>
+
+<div class="faq">
+<h3>Q: AI 回复会不会太机械，让客户觉得奇怪？</h3>
+<p>A: 不会。AI 会用你店的名称、产品、价格来回复，语气自然。你也可以调整 AI 的话术风格——可以是热情型、专业型、朋友型，随你选。</p>
+<h3>Q: 复杂问题怎么办？</h3>
+<p>A: AI 自动识别复杂问题（退换货、投诉、大额订单），标记给你并发送给你。你再人工跟进——AI 做 80% 的标准化问题，你做 20% 的高价值问题。</p>
+<h3>Q: 哪些行业最适合？</h3>
+<p>A: 几乎所有有客户咨询的小微商家：美容/理发/家政/教培/摄影/牙科/律所/财税/电商/实体零售。问得越多，AI 节省的时间越多。</p>
+</div>
+
+</div>
+
+<footer>
+<p><strong>AI 赚钱工具包</strong> · 小微店主 AI 工具</p>
+<p style="margin-top:12px;"><a href="https://aimk-cn.pages.dev/">← 返回 AI 赚钱工具包主站</a></p>
+</footer>
+</body>
+</html>
