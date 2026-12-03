@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的 5 个 AI 智能体 — AI Money Kit</title>
-<meta name="description" content="5 个开箱即用的 AI 智能体，自动部署。简历优化 / 内容生成 / 聊天机器人 / 商品上架 / 虚拟助理。">
+<title>我的 5 个系统配置台 — AI Money Kit</title>
+<meta name="description" content="5 个系统随包附送的可运行页面：简历优化 / 内容生成 / 聊天机器人 / 商品上架 / 虚拟助理。下载后本地双击即用，不用注册、不用 API key。">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #1a1a1a; }
@@ -20,13 +20,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 .header-btn:hover { background: #e9ecef; }
 .header-btn.primary { background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; border: none; }
 
-/* Personal URL banner */
+/* Online address banner */
 .url-banner { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 14px 20px; border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .url-banner .url-text { font-family: monospace; font-size: 0.85rem; word-break: break-all; flex: 1; min-width: 200px; }
 .copy-btn { padding: 6px 14px; background: white; color: #f5576c; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
 .copy-btn:hover { background: #ffe4ec; }
 
-/* Auto-deploy welcome banner */
+/* Unlock welcome banner */
 .auto-banner { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 18px 24px; border-radius: 12px; margin-bottom: 16px; text-align: center; }
 .auto-banner h2 { font-size: 1.2rem; margin-bottom: 6px; }
 .auto-banner p { opacity: 0.95; font-size: 0.9rem; margin: 0; }
@@ -147,7 +147,7 @@ async function apiFetch(pathname, options) {
 <div class="container">
   <div class="header">
     <div class="brand">
-      <h1>🤖 我的 5 个 AI 智能体</h1>
+      <h1>🤖 我的 5 个系统配置台</h1>
       <span class="badge">AI Money Kit</span>
     </div>
     <div class="header-actions">
@@ -157,14 +157,15 @@ async function apiFetch(pathname, options) {
   </div>
 
   <div class="auto-banner" id="autoBanner" style="display:none;">
-    <h2>🎉 欢迎！你的 5 个 AI 智能体已自动部署</h2>
-    <p>买完直接用 — 无需设置。点下面的 tab 开始跟你的 AI 智能体对话。</p>
+    <h2>🎉 欢迎！5 个系统的可运行页面已就绪</h2>
+    <p>在线版本已解锁，点下面的 tab 开始使用。资料包里下载的 HTML 在本地打开时走浏览器内生成器，不消耗在线额度。</p>
   </div>
 
   <div class="url-banner" id="urlBanner" style="display:none;">
     <div>
-      <strong>🔖 你的个人 AI 智能体 URL</strong>
+      <strong>🔖 在线地址与本地打开方式</strong>
       <div class="url-text" id="urlText"></div>
+      <div style="font-size: 0.8rem; opacity: 0.9; margin-top: 6px;">在线版本所有人共用同一个地址；本地版本是你自己下载下来的 HTML 文件，双击即用，不用注册、不用 API key。</div>
     </div>
     <button class="copy-btn" onclick="copyUrl()">复制</button>
   </div>
@@ -178,14 +179,14 @@ async function apiFetch(pathname, options) {
 <!-- Mini setup (only shown for un-paid visitors) -->
 <div class="mini-setup-overlay" id="miniSetup" style="display:none;">
   <div class="mini-setup-card">
-    <h2>🚀 设置你的 AI 智能体</h2>
-    <p class="sub">填邮箱 + 选系统，付款后自动开通。</p>
+    <h2>🚀 设置你要用的系统</h2>
+    <p class="sub">填邮箱 + 选系统，在线版本先看看效果。</p>
 
     <div class="opt">
       <input type="text" id="setupName" placeholder="你的称呼（如 力伟 / Liwei）" style="width:100%;">
     </div>
     <div class="opt">
-      <input type="email" id="setupEmail" placeholder="邮箱（购买后自动开通）" style="width:100%;">
+      <input type="email" id="setupEmail" placeholder="邮箱（购买后用于解锁）" style="width:100%;">
     </div>
 
     <div class="opt" data-value="resume" data-multi="true">📄 简历优化</div>
@@ -205,7 +206,7 @@ async function apiFetch(pathname, options) {
 // 原因 1 (安全): key 写在公开 HTML 里, 任何人打开 DevTools 就能白嫖配额。
 // 原因 2 (能不能用): 浏览器直连 Google 在国内会被按地区拒绝, 等于跑不通。
 // 现在统一走自家 Cloudflare Worker 后端: 密钥只在服务端, 额度由后端按月计量。
-// Auto-deploy via magic link: ?token=BASE64({paid:true,tier,email,...})
+// Unlock via token link: ?token=BASE64({paid:true,tier,email,...})
 
 // 稳定的访客 id (存 localStorage), 后端按它 + 月份计量免费额度
 function getVisitorId() {
@@ -312,13 +313,13 @@ const SYSTEMS = {
     quickReplies: ['餐厅/餐饮', '教培/培训', '电商客服', '本地服务'],
     systemPrompt: `你是 AI 聊天机器人搭建顾问，熟悉 Coze / Dify / 微信客服 / 网页聊天窗的接入方式和配置项。
 
-你的任务：通过 3-5 轮对话，引导用户完成一个 AI 智能体的完整配置方案。
+你的任务：通过 3-5 轮对话，引导用户完成一个系统的完整配置方案。
 
 【流程】
 1. 第 1 轮：问业务场景
-2. 第 2 轮：问希望智能体完成什么任务
+2. 第 2 轮：问希望这个系统完成什么任务
 3. 第 3 轮：给完整方案：
-   - 智能体定位
+   - 系统定位
    - 平台选型（Coze/Dify/微信客服）
    - 完整 prompt
    - 知识库清单
@@ -405,11 +406,11 @@ function showLockedMessage(sysKey, reason) {
     lock.style.cssText = 'background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; padding: 20px; border-radius: 12px; margin: 16px 0; text-align: center;';
     lock.innerHTML = `
       <div style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;">🔒 这是付费产品</div>
-      <p style="margin: 0 0 12px; opacity: 0.95;">${reason || '购买后即可使用 5 个 AI 智能体。'}</p>
+      <p style="margin: 0 0 12px; opacity: 0.95;">${reason || '购买后即可使用 5 个系统。'}</p>
       <ul style="text-align: left; max-width: 380px; margin: 12px auto; opacity: 0.95; font-size: 0.9rem;">
-        <li>✅ 5 个 AI 智能体全开（简历/内容/机器人/上架/助理）</li>
+        <li>✅ 5 个系统全开（简历/内容/机器人/上架/助理）</li>
         <li>✅ 按档位的月度对话额度（单系统档 50 次/月）</li>
-        <li>✅ 永久个人 URL（多设备同步）</li>
+        <li>✅ 离线也能跑：下载下来的 HTML 双击即用，不需要 API key</li>
         <li>✅ 终身免费更新</li>
       </ul>
       <div style="margin-top: 12px;">
@@ -430,7 +431,7 @@ const chatStates = {};
 
 // ============ Init ============
 function init() {
-  // 1. Check URL token (auto-deploy) — URL ALWAYS WINS over localStorage
+  // 1. Check URL token (unlock) — URL ALWAYS WINS over localStorage
   const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash;
 
@@ -469,7 +470,7 @@ function init() {
     return;
   }
 
-  // 2. Check URL ?paid=true&tier=X&email=Y (generic auto-deploy)
+  // 2. Check URL ?paid=true&tier=X&email=Y (generic unlock)
   if (params.get('paid') === 'true') {
     isPaid = true;
     const tier = params.get('tier') || 'agency';
@@ -492,7 +493,7 @@ function init() {
     return;
   }
 
-  // 3. Check localStorage (only if NO URL auto-deploy)
+  // 3. Check localStorage (only if NO URL token)
   const stored = localStorage.getItem('my_agents_config');
   if (stored) {
     try {
@@ -516,7 +517,7 @@ async function verifyOnLoad() {
     const firstSys = config.systems[0];
     const messages = document.getElementById('messages-' + firstSys);
     if (messages && messages.children.length === 0) {
-      showLockedMessage(firstSys, '购买后 1 分钟内自动开通，刷新页面即可使用。');
+      showLockedMessage(firstSys, '购买后即可使用：本地打开下载的 HTML，或刷新本页继续。');
     }
   }
   // If isPaid is true (from URL token), nothing to verify — trust the token.
@@ -562,11 +563,11 @@ function finishMiniSetup() {
   setTimeout(() => {
     const firstSys = config.systems[0];
     if (email) {
-      showLockedMessage(firstSys, '邮箱 <strong>' + email + '</strong> 还未在购买名单中。付款后刷新页面即可。');
+      showLockedMessage(firstSys, '邮箱 <strong>' + email + '</strong> 尚未激活。在线版本需要购买后激活；本地版本直接打开下载的 HTML 就能用。');
     } else {
       const buyHint = document.createElement('div');
       buyHint.style.cssText = 'background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%); padding: 16px 20px; text-align: center; border-radius: 8px; margin: 16px 20px; color: #6d4c00; font-size: 0.9rem;';
-      buyHint.innerHTML = '💡 <strong>填邮箱即可解锁</strong> — 付款后 1 分钟内自动开通：<a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="color: #d6249f; font-weight: 700;">$12-$199 购买</a>';
+      buyHint.innerHTML = '💡 <strong>在线版本需要先激活</strong> — 购买后刷新本页即可继续：<a href="https://lwy9079.gumroad.com/l/hzylw" target="_blank" style="color: #d6249f; font-weight: 700;">$12-$199 购买</a>';
       const container = document.getElementById('chatPanels');
       if (container && container.firstChild) container.firstChild.querySelector('.messages').prepend(buyHint);
     }
@@ -743,7 +744,7 @@ function clearChat(sysKey) {
 
 async function sendMessage(sysKey) {
   if (!isPaid) {
-    showLockedMessage(sysKey, '请先购买或访问你的个人链接（付款后会自动开通）。');
+    showLockedMessage(sysKey, '请先购买解锁在线版本，或直接打开资料包里下载的 HTML 文件。');
     return;
   }
   const input = document.getElementById(`input-${sysKey}`);
@@ -830,11 +831,11 @@ async function callGemini(sysKey, userMessage) {
   return data.text;
 }
 
-// ============ Personal URL ============
+// ============ 在线地址（含解锁参数） ============
 function showUrlBanner() {
   const banner = document.getElementById('urlBanner');
   const urlText = document.getElementById('urlText');
-  // Build token from config (auto-deploy format)
+  // Build token from config (unlock format)
   const token = btoa(JSON.stringify({
     paid: true,
     name: config.name,
@@ -844,8 +845,8 @@ function showUrlBanner() {
     lang: config.lang,
     createdAt: config.createdAt,
   }));
-  const personalUrl = window.location.origin + window.location.pathname + '?token=' + encodeURIComponent(token);
-  urlText.textContent = personalUrl;
+  const onlineUrl = window.location.origin + window.location.pathname + '?token=' + encodeURIComponent(token);
+  urlText.textContent = onlineUrl;
   history.replaceState(null, '', '?token=' + encodeURIComponent(token));
   banner.style.display = 'flex';
 }
